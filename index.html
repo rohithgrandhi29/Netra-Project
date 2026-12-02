@@ -101,21 +101,22 @@
                 <input
                     type="search"
                     id="rover-search"
-                    placeholder="Search Rover or Zone"
-                >
+                    placeholder="Search Rover or Zone">
+                
 
             </div>
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>Rover ID</th>
-                            <th>Zone</th>
-                            <th>Status</th>
-                            <th>Battery</th>
-                            <th>Temperature</th>
-                            <th>Distance Travelled</th>
-                            <th>Speed</th>
+                            <th>rover ID</th>
+                            <th>zone</th>
+                            <th>status</th>
+                            <th>battery</th>
+                            <th>temperature</th>
+                            <th>sonar</th>
+                            <th>distance Travelled</th>
+                            <th>speed</th>
                         </tr>
                     </thead>
                     <tbody id="fleet-body">
@@ -125,7 +126,69 @@
             </div>
             <p class="table-note">Select A Rover to View its Sensor Readings</p>
             Telemetry History: 
-        </section>
+        </section>   
+<section class="dashboard-grid">
+    <article class="panel" id=" telemetry">
+    <div class="panel title">
+        <div>
+        <h2> rover telemetry</h2>
+        <p>Live Sensor Reading</p>
+    </div>
+    <span class="live-tag"> LIVE</span>
+    </div>  
+    <div class="metric heading">
+        <h3>selected rover</h3>
+        <span id="selected-rover-label">R-01</span>
+        
+    </div>
+    <div class="sensor-card">
+        <span>Battery</span>
+        <strong id="battery-value">--%</strong>
+    </div>
+    <div class="sensor-card">
+        <span>Temperature</span>
+        <strong id="temperature-value">--°C</strong>
+    </div>
+    <div class="sensor-card">
+        <span>Sonar distance</span>
+        <strong id="sonar-value">-- m</strong>
+    </div> 
+    <div class="sensor-card">
+        <span>Speed</span>
+        <strong id="speed-value">-- m/s</strong>
+    </div>
+    <div class="metric-heading">
+        <h3>Telemetry History</h3>
+        <select id="metric-select">
+            <option value="battery">Battery</option>
+            <option value="temperature">Temperature</option>
+            <option value="sonar">Sonar Disance</option>
+            <option value="speed">Speed</option>
+        </select>
+    </div>
+    <canvas id="telemetry-chart"></canvas>
+    <div class="metric-note">
+        Sensor values are simulated and updated automatically.
+    </div>
+</article>
+<article class="panel" id="zones">
+ <div class="panel-title">
+    <div>
+        <h2>Campus Zones</h2>
+        <p>Rover operating locations</p>
+    </div>
+ </div>
+ <div class="zone-grid">
+    <div class="Zone-card">Library</div>
+    <div class="Zone-card">Admin Block</div>
+    <div class="Zone-card">R&D Block</div>
+    <div class="Zone-card">Hostel Gate</div>
+    <div class="Zone-card">Food Court</div>
+    <div class="Zone-card">Sports Arena</div>
+ </div>
+</article>
+</section>
+
 
     </main>
 
