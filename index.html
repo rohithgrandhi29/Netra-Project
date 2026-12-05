@@ -1,198 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+    <head>
+        <!-- defines character encoding and mobile responsivness-->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- browser tab title -->
+        <title>NETRA Robot Monitoring System</title>
 
-    <title>NETRA Robot Monitoring System</title>
+<!-- connect the external CSS file -->
+        <link rel="stylesheet" href="style.css">
 
-    <link rel="stylesheet" href="style.css">
-    
-</head>
+    </head>
+    <body>
 
-<body>
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-logo">N
 
-    <header class="topbar">
-
-        <div class="brand">
-            <div class="brand-logo">N</div>
-
-            <div>
-                <h1>NETRA</h1>
-                <p>ROBOT MACHINE CONTROL</p>
-            </div>
-        </div>
-
-        <nav>
-            <a href="#dashboard">Dashboard</a>
-            <a href="#fleet">Fleet</a>
-            <a href="#telemetry">Telemetry</a>
-            <a href="#alerts">Alerts</a>
-        </nav>
-
-        <div class="header-right">
-            <span class="online-dot"></span>
-            <span>SYSTEM ONLINE</span>
-            <strong id="clock">--:--</strong>
-        </div>
-
-        <button id="dispatch-open" type="button">
-            Dispatch Mission
-        </button>
-
-    </header>
-
-    <main class="page">
-
-        <section class="kpi-grid">
-
-            <article class="kpi-card">
-                <span>ROVERS ONLINE</span>
-                <h2 id="online-count">6/6</h2>
-                <p>Active Rover Units</p>
-            </article>
-
-            <article class="kpi-card">
-                <span>AVERAGE BATTERY</span>
-                <h2 id="average-battery">85%</h2>
-                <p>Fleet-wide Battery Level</p>
-            </article>
-
-            <article class="kpi-card">
-                <span>OPEN ALERTS</span>
-                <h2 id="open-alerts">0</h2>
-                <p>Required Attention</p>
-            </article>
-
-            <article class="kpi-card">
-                <span>DISTANCE TOTAL</span>
-                <h2 id="distance-total">13.2 km</h2>
-                <p>Total Travel Distance</p>
-            </article>
-
-        </section>
-
-        <section id="dashboard" class="section-heading">
-
-            <div>
-                <h2>Fleet Overview</h2>
-                <p>Monitor all campus rover activities in real-time</p>
-            </div>
-
-            <span class="live-tag">Live Monitoring</span>
-
-        </section>
-
-        <section class="panel" id="fleet">
-
-            <div class="panel-header">
-                <h3>Fleet Status</h3>
-                <p>Real-time status of all rover units</p>
-            </div>
-
-            <div class="panel-title">
-
+                </div>
                 <div>
-                    <h2>Fleet Management</h2>
-                    <p>Campus Rover Information</p>
+                    <h1>NETRA</h1>
+                    <p>ROBORT MISSION CONTROL</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#fleet">Fleet</a>
+                <a href="#telemetry">Telemetry</a>
+                <a href="#alerts">Alerts</a>
+            </nav>
+
+            <div class="header-right">
+                <span class="online-dot"></span>
+                <span>SYSTEM ONLINE</span>
+                <strong id="clock">--:</strong>
+
+            </div>
+            <button id="dispatch-open" type="button">+ Dispatch Mission</button>
+        </header>
+
+        <main class="page">
+            <section class="kpi-grid">
+                <article class="kpi-card">
+                <span>ROVER ONLINE</span>
+                <h2 id="online-count">6/6</h2>
+                <p>Active rover units</p>
+
+            </article>
+            <article class="kpi-card">
+            <span>AVERAGE BATTERY</span>
+            <h2 id="average-battery">76%</h2>
+            <p>Fleet Battery Level</p>
+
+            </article>
+               <article class="kpi-card">
+                <span>OPEN ALERTS</span>
+                <h2 id="alert-count">0</h2>
+                <p>Requires attention</p>
+
+            </article>
+                <article class="kpi-card">
+                    <span>DISTANCE TODAY</span>
+                    <h2 id="distance">13.6 km</h2>
+                    <p>Total simulated distance</p>
+
+            </article>
+
+
+
+            </section>
+            <section id="dashboard" class="section-heading">
+                <div>
+                    <h2>Fleet Overview</h2>
+                    <p>Monitor all campus rover activities.</p>
                 </div>
 
-                <input
-                    type="search"
-                    id="rover-search"
-                    placeholder="Search Rover or Zone">
-                
-
+                <span class="live-tag"> ● LIVE MONITORING</span>
+            </section>
+            <section class="panel" id="fleet">
+                <div class="panel-title">
+                <div>
+                    <h2>Fleet Managment</h2>
+                    <p>Campus rover Information.</p>
+                </div>
+                <input type="search" id="rover-search" placeholder="Search rover or zone..">
             </div>
             <div class="table-container">
                 <table>
-                    <thead>
+                    <thread>
                         <tr>
-                            <th>rover ID</th>
-                            <th>zone</th>
-                            <th>status</th>
-                            <th>battery</th>
-                            <th>temperature</th>
-                            <th>sonar</th>
-                            <th>distance Travelled</th>
-                            <th>speed</th>
+                            <th>Rover ID</th>
+                            <th>ZONE</th>
+                            <th>Status</th>
+                            <th>Battery</th>
+                            <th>Temperature</th>
+                            <th>Sonar Distance</th>
+                            <th>Speed</th>
                         </tr>
-                    </thead>
-                    <tbody id="fleet-body">
-
-                    </tbody>
+                    </thread>
+                    <tbody id="fleet-body"></tbody>
                 </table>
             </div>
-            <p class="table-note">Select A Rover to View its Sensor Readings</p>
-            Telemetry History: 
-        </section>   
-<section class="dashboard-grid">
-    <article class="panel" id=" telemetry">
-    <div class="panel title">
-        <div>
-        <h2> rover telemetry</h2>
-        <p>Live Sensor Reading</p>
-    </div>
-    <span class="live-tag"> LIVE</span>
-    </div>  
-    <div class="metric heading">
-        <h3>selected rover</h3>
-        <span id="selected-rover-label">R-01</span>
+            <p class="table-note">Select a Rover row to view its sensor ratings and Telemetry history.</p>
+            </section>
+            <section class="dashboard-grid">
+            <article class="panel" id="telemetry"> 
+                <div class="panel-title">
+                    <div>
+                        <h2>Rover Telemetry</h2>
+                        <p>Live Sensor Reading</p>
+                    </div>
+                    <span class="live-tag">• LIVE</span>
+                </div>
+                <div class="metric-heading">
+                    <h3>Selectrd Rover</h3>
+                    <span id="selected-rover-lable">R-01</span>
+                </div>
+                <div class="sensor-grid">
+                    <div class="sensor-card">
+                        <span>Battery</span>
+                        <strong id="battery-value">92%</strong>
+                    </div>
+                   
+                    <div class="sensor-card">
+                        <span>Temperature</span>
+                        <strong id="temperature-value">32°C</strong>
+                    </div>
+                    
+                    <div class="sensor-card">
+                        <span>Sonar Distance</span>
+                        <strong id="sonar-value">120cm</strong>
+                    </div>
+                    
+                    <div class="sensor-card">
+                        <span>Speed</span>
+                        <strong id="speed-value">1.2m/s</strong>
+                    </div>
+                </div>
+                <div class="metric-heading">
+                    <h3>Telemetry History</h3>
+                    <select id="metric-select">
+                        <option value="battery">Battery</option>
+                        <option value="temperature">Temperature</option>
+                        <option value="sonar">Sonar Distance</option>
+                        <option value="speed">Speed</option>
+                    </select>
+                </div>
+                <canvas id="telemetry-chart"></canvas>
+                <div class="metric-note">
+                    Sensor values are simulated and updated automatically
+                </div>
+            </article>
+            <article class="panel" id="zones">
+                <div class="panel-title">
+                    <div>
+                        <h2>Campys Zones</h2>
+                        <p>Rover operating locations</p>
+                    </div>
+                </div>
+                <div class="zone-grid">
+                    <div class="zone-card">Library</div>
+                    <div class="zone-card">Admin Block</div>
+                    <div class="zone-card">R&D Block</div>
+                    <div class="zone-card">Hostel Gate</div>
+                    <div class="zone-card">Food Court</div>
+                    <div class="zone-card">Sport arena</div>
+                </div>
+            </article>
+        </section>
+
+            
+        </main>
         
-    </div>
-    <div class="sensor-card">
-        <span>Battery</span>
-        <strong id="battery-value">--%</strong>
-    </div>
-    <div class="sensor-card">
-        <span>Temperature</span>
-        <strong id="temperature-value">--°C</strong>
-    </div>
-    <div class="sensor-card">
-        <span>Sonar distance</span>
-        <strong id="sonar-value">-- m</strong>
-    </div> 
-    <div class="sensor-card">
-        <span>Speed</span>
-        <strong id="speed-value">-- m/s</strong>
-    </div>
-    <div class="metric-heading">
-        <h3>Telemetry History</h3>
-        <select id="metric-select">
-            <option value="battery">Battery</option>
-            <option value="temperature">Temperature</option>
-            <option value="sonar">Sonar Disance</option>
-            <option value="speed">Speed</option>
-        </select>
-    </div>
-    <canvas id="telemetry-chart"></canvas>
-    <div class="metric-note">
-        Sensor values are simulated and updated automatically.
-    </div>
-</article>
-<article class="panel" id="zones">
- <div class="panel-title">
-    <div>
-        <h2>Campus Zones</h2>
-        <p>Rover operating locations</p>
-    </div>
- </div>
- <div class="zone-grid">
-    <div class="Zone-card">Library</div>
-    <div class="Zone-card">Admin Block</div>
-    <div class="Zone-card">R&D Block</div>
-    <div class="Zone-card">Hostel Gate</div>
-    <div class="Zone-card">Food Court</div>
-    <div class="Zone-card">Sports Arena</div>
- </div>
-</article>
-</section>
+        <script src="script.js"></script>
 
 
-    </main>
-
-    <script src="script.js"></script>
-
-</body>
+    </body>
 </html>
