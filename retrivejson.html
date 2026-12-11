@@ -1,0 +1,30 @@
+<html lang="en">
+    <head>
+        <title>Retrieve JSON Data</title>
+    </head>
+    <body>
+        <h2>Restaurant Data</h2>
+        <button onclick="loadRestaurants()">Restaurants</button>
+        <div id="results"></div>
+        <script>
+            async function loadRestaurants() {
+                try {
+                    let response = await fetch("https://jsonplaceholder.typicode.com/posts");
+                    let data = await response.json();
+                    let output = "";
+                    data.forEach(function(r){
+                        output+="<h3>"+r.title+"</h3>";
+                        // output+="<h3>"+r.category+"</h3>";
+                        // output+="<h3>"+r.location+"</h3>";
+                    });
+                    document.getElementById("results").innerHTML = output;
+                        
+                    
+                } catch (error) {
+                    document.getElementById("results").innerHTML = "Error loading data: " + error;
+                   
+                }
+            }
+        </script>
+    </body>
+</html>
